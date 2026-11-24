@@ -1,4 +1,5 @@
 export const WHATSAPP = "https://wa.me/message/WSIKJNLKGFWGI1";
+export const PIXEL_ID = "1675216830800511";
 export const INSTAGRAM = "https://www.instagram.com/portanovacell/";
 export const ENDERECO = "Av. Brasília, 6759 - Sl 2 - Novo Mundo, Curitiba - PR, 81020-010";
 /** Av. Brasília, 6759 (Centro Comercial Avenida Brasília), pelo OpenStreetMap. [lng, lat] */

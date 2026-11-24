@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Manrope } from "next/font/google";
+import { MetaPixel } from "@/components/MetaPixel";
 import { Revelar } from "@/components/Revelar";
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Revelar />
+        <MetaPixel />
       </body>
     </html>
   );
