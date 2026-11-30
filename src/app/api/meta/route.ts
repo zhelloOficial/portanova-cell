@@ -7,15 +7,16 @@ export async function POST(req: Request) {
   const token = process.env.META_CAPI_TOKEN;
   if (!token) return new Response(null, { status: 204 });
 
-  let corpo: { evento?: unknown; id?: unknown; url?: unknown };
+  let corpo: { evento?: unknown; id?: unknown; url?: unknown; opcao?: unknown };
   try {
     corpo = await req.json();
   } catch {
     return new Response(null, { status: 400 });
   }
-  const { evento, id, url } = corpo;
+  const { evento, id, url, opcao } = corpo;
   if (typeof evento !== "string" || !EVENTOS.has(evento)) return new Response(null, { status: 400 });
   if (typeof id !== "string" || id.length > 64) return new Response(null, { status: 400 });
+  const contentName = typeof opcao === "string" && opcao.length <= 60 ? opcao : undefined;
   const origem = typeof url === "string" && /^https?:\/\//.test(url) ? url.slice(0, 500) : undefined;
 
   const cookies = Object.fromEntries(
@@ -43,6 +44,7 @@ export async function POST(req: Request) {
             fbp: cookies._fbp || undefined,
             fbc: cookies._fbc || undefined,
           },
+          custom_data: contentName ? { content_name: contentName } : undefined,
         },
       ],
     }),

@@ -15,11 +15,11 @@ function novoId() {
  * API de Conversões no servidor (/api/meta). O Meta junta os dois e conta uma vez só,
  * e o do servidor salva o evento quando bloqueador de anúncio derruba o Pixel.
  */
-function rastrear(evento: "PageView" | "Contact") {
+function rastrear(evento: "PageView" | "Contact", opcao?: string) {
   const id = novoId();
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-  fbq?.("track", evento, {}, { eventID: id });
-  const corpo = JSON.stringify({ evento, id, url: location.href });
+  fbq?.("track", evento, opcao ? { content_name: opcao } : {}, { eventID: id });
+  const corpo = JSON.stringify({ evento, id, url: location.href, opcao });
   if (!navigator.sendBeacon?.("/api/meta", new Blob([corpo], { type: "application/json" }))) {
     fetch("/api/meta", { method: "POST", body: corpo, headers: { "content-type": "application/json" }, keepalive: true }).catch(() => {});
   }
@@ -29,9 +29,10 @@ export function MetaPixel() {
   useEffect(() => {
     rastrear("PageView");
     // Todo botão da página leva pro WhatsApp: clique nele vira Contact.
+    // Botão com data-opcao (página /assistencia) manda qual opção a pessoa escolheu.
     const aoClicar = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.("a[href*='wa.me']");
-      if (link) rastrear("Contact");
+      const link = (e.target as Element | null)?.closest?.<HTMLElement>("a[href*='wa.me']");
+      if (link) rastrear("Contact", link.dataset.opcao);
     };
     document.addEventListener("click", aoClicar, true);
     return () => document.removeEventListener("click", aoClicar, true);
