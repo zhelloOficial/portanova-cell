@@ -6,69 +6,90 @@ import { useRef, useState } from "react";
 type Props = { src: string | null; poster: string; className?: string };
 
 /**
- * Vídeo vertical da página de assistência: começa mudo (o navegador só deixa tocar sozinho assim)
- * e tem botão pra ligar o som. Sem arquivo, ou se ele falhar, fica a foto da loja no lugar,
+ * Vídeo vertical da página de assistência. Começa mudo (o navegador só deixa tocar sozinho
+ * assim), com um convite grande no meio pra ouvir: o toque liga o som e volta o vídeo pro
+ * começo, e daí fica só um botãozinho no canto. Sem arquivo, ou se ele falhar, fica o poster
  * no mesmo tamanho, pra não pular o layout.
  */
 export function VideoAssistencia({ src, poster, className = "" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [mudo, setMudo] = useState(true);
+  const [convite, setConvite] = useState(true);
   const [falhou, setFalhou] = useState(false);
   const temVideo = src && !falhou;
+
+  function ouvir() {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+    setMudo(false);
+    setConvite(false);
+  }
 
   function alternarSom() {
     const v = ref.current;
     if (!v) return;
     v.muted = !v.muted;
-    if (!v.muted) {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }
+    if (!v.muted) v.play().catch(() => {});
     setMudo(v.muted);
   }
 
   return (
-    // Moldura de celular: a loja é de celular, o vídeo roda "dentro" de um aparelho.
-    <div className={`relative rounded-[30px] bg-[linear-gradient(160deg,oklch(32%_0_0),oklch(14%_0_0)_40%,oklch(22%_0_0))] p-[5px] shadow-[0_30px_70px_-24px_rgb(0_0_0/0.95),0_0_0_1px_rgb(255_255_255/0.08)] lg:rounded-[46px] lg:p-[9px] ${className}`}>
-      <div className="relative isolate size-full overflow-hidden rounded-[25px] bg-ink-2 lg:rounded-[38px]">
-        <Image src={poster} alt="Assistência técnica de celular da Portanova Cell" fill priority sizes="(min-width: 1024px) 380px, 60vw" className="-z-10 object-cover" />
-        <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[14px] w-[30%] -translate-x-1/2 rounded-full bg-black lg:top-3.5 lg:h-[24px]" />
-        {temVideo ? (
-          <>
-            <video
-              ref={ref}
-              src={src}
-              poster={poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              onError={() => setFalhou(true)}
-              className="absolute inset-0 size-full object-cover"
-            />
+    <div className={`relative isolate overflow-hidden rounded-[22px] bg-ink-2 shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_40px_80px_-30px_rgb(0_0_0/0.9)] lg:rounded-[28px] ${className}`}>
+      <Image src={poster} alt="Vídeo da assistência técnica da Portanova Cell" fill priority sizes="(min-width: 1024px) 480px, 100vw" className="-z-10 object-cover" />
+      {temVideo && (
+        <>
+          <video
+            ref={ref}
+            src={src}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onError={() => setFalhou(true)}
+            className="absolute inset-0 size-full object-cover"
+          />
+
+          {convite ? (
+            <button
+              type="button"
+              onClick={ouvir}
+              className="group absolute inset-0 z-10 grid place-items-center bg-black/30 backdrop-blur-[1.5px]"
+            >
+              <span className="flex flex-col items-center gap-3">
+                <span className="relative grid size-[76px] place-items-center rounded-full bg-volt text-ink shadow-[0_12px_40px_-8px_oklch(96.7%_0.185_109/0.7)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 lg:size-[88px]">
+                  <span aria-hidden className="som-ring absolute inset-0 rounded-full border-2 border-volt" />
+                  <Som mudo={false} className="size-9 lg:size-10" />
+                </span>
+                <span className="font-display rounded-full bg-black/70 px-4 py-2 text-[19px] leading-none font-extrabold tracking-wide text-white uppercase backdrop-blur-md lg:text-[22px]">
+                  Toque para ouvir
+                </span>
+              </span>
+            </button>
+          ) : (
             <button
               type="button"
               onClick={alternarSom}
-              className="absolute right-2.5 bottom-2.5 flex min-h-9 items-center gap-1.5 rounded-full bg-volt px-3 py-2 text-[11px] font-extrabold tracking-[0.04em] text-ink uppercase shadow-lg transition-transform active:scale-95 lg:right-4 lg:bottom-4"
+              aria-label={mudo ? "Ligar o som" : "Desligar o som"}
+              className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-black/50 text-white backdrop-blur-md transition-transform active:scale-90"
             >
-              <Som mudo={mudo} />
-              {mudo ? "Ouvir" : "Sem som"}
+              <Som mudo={mudo} className="size-5" />
             </button>
-          </>
-        ) : (
-          // Sem vídeo: só a foto da bancada, com um véu leve pra casar com o fundo preto.
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,oklch(9%_0_0/0.35),transparent_30%,transparent_70%,oklch(9%_0_0/0.55))]" />
-        )}
-      </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
 
-function Som({ mudo }: { mudo: boolean }) {
+function Som({ mudo, className }: { mudo: boolean; className: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
       {mudo ? <path d="m16 9 5 6M21 9l-5 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />}
     </svg>
   );
