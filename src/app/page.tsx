@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import { Arrow, Casa, Loja, Pin } from "@/components/icons";
 import { VideoAssistencia } from "@/components/VideoAssistencia";
-import { COMO_CHEGAR, HORARIOS, WHATSAPP } from "@/lib/loja";
+import { COMO_CHEGAR, HORARIOS, whatsappCom } from "@/lib/loja";
 
 export const metadata: Metadata = {
   title: "Assistência técnica de celular em Curitiba | PORTANOVA CELL",
@@ -34,10 +34,10 @@ const POSTER = existsSync(join(process.cwd(), "public", POSTER_VIDEO)) ? POSTER_
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-// O link curto do WhatsApp (wa.me/message) não aceita texto pronto; o content_name do Pixel separa as duas opções.
+// Cada opção abre o WhatsApp com a mensagem pronta; o content_name do Pixel também separa as duas.
 const OPCOES = [
-  { opcao: "Assistência na loja", linhas: ["Assistência", "na loja"], texto: "Conserto na nossa loja da Av. Brasília", Icone: Loja },
-  { opcao: "Assistência na sua casa", linhas: ["Assistência", "na sua casa"], texto: "Buscamos, consertamos e levamos de volta", Icone: Casa },
+  { opcao: "Assistência na loja", linhas: ["Assistência", "na loja"], texto: "Conserto na nossa loja da Av. Brasília", mensagem: "Oi! Vim pelo site, meu celular quebrou e quero a assistência na loja.", Icone: Loja },
+  { opcao: "Assistência na sua casa", linhas: ["Assistência", "na sua casa"], texto: "Buscamos, consertamos e levamos de volta", mensagem: "Oi! Vim pelo site, meu celular quebrou e quero a assistência na minha casa.", Icone: Casa },
 ];
 
 const ABERTO = HORARIOS.filter((h) => h.hora !== "Fechado")
@@ -51,10 +51,10 @@ const ABERTO = HORARIOS.filter((h) => h.hora !== "Fechado")
 function Botoes() {
   return (
     <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-3">
-      {OPCOES.map(({ opcao, linhas, texto, Icone }, i) => (
+      {OPCOES.map(({ opcao, linhas, texto, mensagem, Icone }, i) => (
         <a
           key={opcao}
-          href={WHATSAPP}
+          href={whatsappCom(mensagem)}
           {...ext}
           data-opcao={opcao}
           aria-label={`${opcao}: ${texto}. Abre o WhatsApp`}

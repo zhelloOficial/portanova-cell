@@ -1,4 +1,7 @@
 export const WHATSAPP = "https://wa.me/message/WSIKJNLKGFWGI1";
+/** Número por trás do link curto acima, (41) 9930-6363. O WhatsApp guarda sem o 9 da frente. */
+export const WHATSAPP_NUMERO = "554199306363";
+export const whatsappCom = (texto: string) => `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
 export const PIXEL_ID = "1675216830800511";
 export const INSTAGRAM = "https://www.instagram.com/portanovacell/";
 export const ENDERECO = "Av. Brasília, 6759 - Sl 2 - Novo Mundo, Curitiba - PR, 81020-010";
