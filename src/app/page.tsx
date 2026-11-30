@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { Arrow, Casa, Loja, Pin, WhatsApp } from "@/components/icons";
+import { Arrow, Casa, Loja, Pin } from "@/components/icons";
 import { VideoAssistencia } from "@/components/VideoAssistencia";
 import { COMO_CHEGAR, HORARIOS, WHATSAPP } from "@/lib/loja";
 
@@ -109,7 +109,7 @@ export default function Assistencia() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,var(--color-ink)_70%)]" />
       </div>
 
-      <section className="flex h-svh min-h-[600px] flex-col px-3 pt-[max(8px,env(safe-area-inset-top))] pb-[max(10px,env(safe-area-inset-bottom))] lg:grid lg:grid-cols-[auto_minmax(0,460px)] lg:content-center lg:justify-center lg:gap-x-16 lg:px-8 lg:py-8 lg:[grid-template-areas:'video_topo'_'video_texto'_'video_botoes'_'video_info']">
+      <section className="flex h-svh min-h-[600px] flex-col px-3 pt-[max(8px,env(safe-area-inset-top))] pb-[max(6px,env(safe-area-inset-bottom))] lg:grid lg:grid-cols-[auto_minmax(0,460px)] lg:content-center lg:justify-center lg:gap-x-16 lg:px-8 lg:py-8 lg:[grid-template-areas:'video_topo'_'video_texto'_'video_botoes'_'video_info']">
         <header className="animate-rise flex shrink-0 items-center justify-center gap-2 pb-2 lg:justify-start lg:pb-0 lg:[grid-area:topo]">
           <Image src="/img/logo-portanova.png" alt="" width={48} height={48} className="size-7 lg:size-11" priority />
           <span className="text-[13px] leading-none font-extrabold tracking-tight lg:text-[17px]">
@@ -135,10 +135,6 @@ export default function Assistencia() {
 
         <div className="animate-rise mx-auto w-full max-w-[480px] shrink-0 pt-2.5 [animation-delay:140ms] lg:mx-0 lg:max-w-none lg:pt-7 lg:[grid-area:botoes]">
           <Botoes />
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-mute lg:mt-3 lg:justify-start lg:text-[13px]">
-            <WhatsApp className="size-3.5 text-[#25d366]" />
-            Você fala direto com a loja no WhatsApp
-          </p>
         </div>
 
         <div className="hidden text-[14px] text-mute lg:mt-10 lg:block lg:border-t lg:border-white/[0.08] lg:pt-6 lg:[grid-area:info]">
