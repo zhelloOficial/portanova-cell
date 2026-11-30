@@ -9,10 +9,10 @@ import { COMO_CHEGAR, HORARIOS, WHATSAPP } from "@/lib/loja";
 export const metadata: Metadata = {
   title: "Assistência técnica de celular em Curitiba | PORTANOVA CELL",
   description:
-    "Tela trincada, quebrada ou outro problema? Conserte na loja da Portanova Cell, na Av. Brasília, ou peça a assistência até você, direto pelo WhatsApp.",
+    "Tela trincada, quebrada ou outro problema? Conserte na loja da Portanova Cell, na Av. Brasília, ou peça a assistência na sua casa, direto pelo WhatsApp.",
   openGraph: {
     title: "Tela trincada ou quebrada? Você chegou no lugar certo | PORTANOVA CELL",
-    description: "Conserto na loja ou assistência até você. Fale com a Portanova Cell pelo WhatsApp.",
+    description: "Assistência na loja ou na sua casa. Fale com a Portanova Cell pelo WhatsApp.",
     type: "website",
     locale: "pt_BR",
     images: ["/img/portanova-assistencia.webp"],
@@ -35,10 +35,9 @@ const POSTER = existsSync(join(process.cwd(), "public", POSTER_VIDEO)) ? POSTER_
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 // O link curto do WhatsApp (wa.me/message) não aceita texto pronto; o content_name do Pixel separa as duas opções.
-// "onde" repete o rótulo que o vídeo mostra em cada opção.
 const OPCOES = [
-  { opcao: "Assistência técnica", linhas: ["Assistência", "técnica"], onde: "Na loja", texto: "Conserto na nossa loja da Av. Brasília", Icone: Loja },
-  { opcao: "Assistência até você", linhas: ["Assistência", "até você"], onde: "Na sua casa", texto: "Buscamos, consertamos e levamos de volta", Icone: Casa },
+  { opcao: "Assistência na loja", linhas: ["Assistência", "na loja"], texto: "Conserto na nossa loja da Av. Brasília", Icone: Loja },
+  { opcao: "Assistência na sua casa", linhas: ["Assistência", "na sua casa"], texto: "Buscamos, consertamos e levamos de volta", Icone: Casa },
 ];
 
 const ABERTO = HORARIOS.filter((h) => h.hora !== "Fechado")
@@ -52,7 +51,7 @@ const ABERTO = HORARIOS.filter((h) => h.hora !== "Fechado")
 function Botoes() {
   return (
     <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-3">
-      {OPCOES.map(({ opcao, linhas, onde, texto, Icone }, i) => (
+      {OPCOES.map(({ opcao, linhas, texto, Icone }, i) => (
         <a
           key={opcao}
           href={WHATSAPP}
@@ -67,11 +66,8 @@ function Botoes() {
             {/* Celular: bloco compacto, título em duas linhas. */}
             <span className="flex flex-col px-3 pt-2.5 pb-3 lg:hidden">
               <span className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-[0.08em] uppercase">
-                  <span className="grid size-6 place-items-center rounded-full bg-ink text-volt">
-                    <Icone className="size-3.5" />
-                  </span>
-                  {onde}
+                <span className="grid size-6 place-items-center rounded-full bg-ink text-volt">
+                  <Icone className="size-3.5" />
                 </span>
                 <Arrow className="size-4" />
               </span>
@@ -87,7 +83,6 @@ function Botoes() {
                 <Icone className="size-6" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-extrabold tracking-[0.1em] text-ink/60 uppercase">{onde}</span>
                 <span className="font-display block text-[30px] leading-none font-black uppercase">{opcao}</span>
                 <span className="mt-1 block text-[13px] font-semibold text-ink/70">{texto}</span>
               </span>
